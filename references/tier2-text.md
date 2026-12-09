@@ -113,6 +113,9 @@ filtrables : chaque panneau a une image (optionnelle) + un titre + des **entrée
 ```
 `entries[]` s'aligne **par index** avec `properties[]`. Images optionnelles (`decorative:true`
 sans fichier, ou ajoutées dans Lumi).
+⚠️ **Vérifié (InfoWall 0.4, octobre 2026)** : le lecteur **n'affiche pas** `panelTitle`. Pour voir le nom
+de chaque panneau, en faire la **première propriété** (`showLabel:false`, `styling.bold:true`) et la
+répéter dans `entries[0]`. Exemple : `assets/examples/vitrine-emi-2/` (boîte à outils du vérificateur).
 
 ## Texte à trous avancé — `H5P.AdvancedBlanks`  (module « Complex fill the blanks »)
 
@@ -163,6 +166,8 @@ Chaque réponse pointe vers un ou plusieurs **profils** (par leur **nom**). Idé
 }
 ```
 ⚠️ `answers[].personality` doit reprendre **exactement** un `name` de `personalities` (plusieurs possibles, séparés par des virgules). Images en `{}` si non utilisées.
+
+⚠️ **Lecteur hors ligne (lien `/embed`) : écrire en format 1.0, pas 1.1.** Le lecteur joue ce type avec sa propre version 1.0.8 ; un contenu 1.1 (ci-dessus) y plante avec « Cannot read properties of undefined (reading 'length') » (constaté 2026-11-02). Format 1.0 : listes à plat `personalities` / `questions`, `titleScreen: { title: { text, display }, image: {}, skip }`, `startText`, `progressText` (`@question` / `@total`), `retakeText`, `animation`, `buttonColor` / `progressbarColor` **sans #** ; `personality` = noms seuls séparés par `, ` (pas de pondération `=2`) ; textes sans HTML ; apostrophes typographiques ’ ; `image: {}` **obligatoire** partout. Le paquet doit déclarer `H5P.PersonalityQuiz 1.0` et embarquer la bibliothèque 1.0 : repartir de `partage/decouvrir-le-cdi/quel-lecteur.h5p` (exemple complet : `assets/examples/decouvrir-le-cdi/build.mjs`).
 
 ## Quiz d'arithmétique — `H5P.ArithmeticQuiz`  (maths, questions auto-générées)
 
